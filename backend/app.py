@@ -12,6 +12,7 @@ from routes.ollama import ollama_bp
 from routes.policy import policy_bp
 from routes.conversation import conversation_bp
 from routes.schedule import schedule_bp
+from routes.preferences import preferences_bp
 
 from routes.excel import excel_bp
 
@@ -35,6 +36,7 @@ def create_app(config_class=Config):
     app.register_blueprint(conversation_bp)
     app.register_blueprint(schedule_bp)
     app.register_blueprint(excel_bp)
+    app.register_blueprint(preferences_bp)
     
     # JWT user loader
     @jwt.user_lookup_loader
