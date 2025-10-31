@@ -8,6 +8,7 @@ import Login from './components/Login';
 import Navbar from './components/Navbar';
 import './App.css';
 import OllamaAssistant from './components/OllamaAssistant';
+import SchedulingIntelligenceDashboard from './components/SchedulingIntelligenceDashboard';
 import { apiFetch } from './utils/api';
 
 // ProtectedRoute remains the same conceptually
@@ -139,6 +140,17 @@ function App() {
                                 >
                                     {/* EmployeeManager expects job_title/access_role */}
                                     <EmployeeManager />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/ai-planner"
+                            element={
+                                <ProtectedRoute
+                                    isAllowed={isAuthenticated && userAccessRole === 'supervisor'}
+                                    redirectTo="/schedule"
+                                >
+                                    <SchedulingIntelligenceDashboard />
                                 </ProtectedRoute>
                             }
                         />
